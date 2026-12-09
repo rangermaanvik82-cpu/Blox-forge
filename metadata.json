@@ -1,0 +1,6 @@
+{
+  "name": "BloxForge",
+  "description": "Create and play 3D multiplayer voxel games with a built-in voxel editor, real-time matchmaking, and live chat.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

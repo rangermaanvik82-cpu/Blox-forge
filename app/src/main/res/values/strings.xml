@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">BloxForge</string>
+    <string name="nav_discover">Discover</string>
+    <string name="nav_lobby">Rooms</string>
+    <string name="nav_studio">Studio</string>
+    <string name="nav_avatar">Avatar</string>
+    <string name="sign_in_cta">Sign in with Google</string>
+    <string name="tagline">Build 3D Voxel Worlds. Play Together Live.</string>
+</resources>

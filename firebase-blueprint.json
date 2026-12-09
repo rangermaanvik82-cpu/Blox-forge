@@ -1,0 +1,167 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public gaming profile and 3D blocky avatar customization for a signed-in BloxForge player.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the user." },
+        "displayName": { "type": "string", "description": "Player display handle (2-30 chars)." },
+        "headColor": { "type": "integer", "description": "ARGB integer color for avatar head." },
+        "torsoColor": { "type": "integer", "description": "ARGB integer color for avatar torso." },
+        "legColor": { "type": "integer", "description": "ARGB integer color for avatar legs." },
+        "accessory": {
+          "type": "string",
+          "enum": ["none", "visor", "crown", "jetpack", "halo"],
+          "description": "Equipped 3D avatar accessory."
+        },
+        "worldsCreated": { "type": "integer", "description": "Count of voxel worlds created." },
+        "matchesPlayed": { "type": "integer", "description": "Count of multiplayer matches joined." },
+        "gems": { "type": "integer", "description": "Earned in-game gems." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on create." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "displayName", "headColor", "torsoColor", "legColor", "accessory", "worldsCreated", "matchesPlayed", "gems", "createdAt", "updatedAt"]
+    },
+    "VoxelWorld": {
+      "title": "VoxelWorld",
+      "description": "User-created 3D voxel game world created in the built-in Voxel Studio.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "description": "Creator Firebase Auth UID." },
+        "ownerName": { "type": "string", "description": "Creator display name." },
+        "title": { "type": "string", "description": "World title (2-50 chars)." },
+        "description": { "type": "string", "description": "Short world description (0-240 chars)." },
+        "genre": {
+          "type": "string",
+          "enum": ["Obby", "Arena", "Sandbox", "Tycoon", "Adventure"],
+          "description": "Game genre."
+        },
+        "skyTheme": {
+          "type": "string",
+          "enum": ["Twilight", "Daylight", "Cyber", "Sunset"],
+          "description": "3D atmosphere sky theme."
+        },
+        "published": { "type": "boolean", "description": "True if listed in the Community Hub." },
+        "maxPlayers": { "type": "integer", "description": "Maximum concurrent players (2-16)." },
+        "playsCount": { "type": "integer", "description": "Total play count." },
+        "likesCount": { "type": "integer", "description": "Total likes count." },
+        "voxels": { "type": "array", "description": "Bounded list of bit-packed integer voxel coordinates and material IDs (max 1500)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on create." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["ownerId", "ownerName", "title", "description", "genre", "skyTheme", "published", "maxPlayers", "playsCount", "likesCount", "voxels", "createdAt", "updatedAt"]
+    },
+    "MatchRoom": {
+      "title": "MatchRoom",
+      "description": "Real-time multiplayer matchmaking lobby and active game session.",
+      "type": "object",
+      "properties": {
+        "roomCode": { "type": "string", "description": "Short alphanumeric room join code." },
+        "gameId": { "type": "string", "description": "Target built-in game ID or community world ID." },
+        "gameTitle": { "type": "string", "description": "Display title of the game." },
+        "gameGenre": { "type": "string", "description": "Game genre label." },
+        "hostId": { "type": "string", "description": "Host Firebase Auth UID." },
+        "hostName": { "type": "string", "description": "Host display name." },
+        "status": {
+          "type": "string",
+          "enum": ["waiting", "playing", "closed"],
+          "description": "Current room lifecycle state."
+        },
+        "listedInHub": { "type": "boolean", "description": "True if visible in public matchmaking browser." },
+        "maxPlayers": { "type": "integer", "description": "Maximum players allowed (2-16)." },
+        "playerCount": { "type": "integer", "description": "Current active player count." },
+        "memberUids": { "type": "array", "description": "Bounded list of current member UIDs (max 16)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on create." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["roomCode", "gameId", "gameTitle", "gameGenre", "hostId", "hostName", "status", "listedInHub", "maxPlayers", "playerCount", "memberUids", "createdAt", "updatedAt"]
+    },
+    "RoomPlayer": {
+      "title": "RoomPlayer",
+      "description": "Real-time 3D position, animation state, and score for a player inside a match room.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Player UID." },
+        "roomId": { "type": "string", "description": "Parent room ID." },
+        "displayName": { "type": "string", "description": "Player name." },
+        "headColor": { "type": "integer", "description": "Avatar head ARGB color." },
+        "torsoColor": { "type": "integer", "description": "Avatar torso ARGB color." },
+        "legColor": { "type": "integer", "description": "Avatar legs ARGB color." },
+        "accessory": { "type": "string", "description": "Equipped accessory." },
+        "posX": { "type": "number", "description": "3D X world coordinate." },
+        "posY": { "type": "number", "description": "3D Y world coordinate." },
+        "posZ": { "type": "number", "description": "3D Z world coordinate." },
+        "yaw": { "type": "number", "description": "Avatar facing yaw in degrees." },
+        "score": { "type": "integer", "description": "Current match score / coins." },
+        "checkpoint": { "type": "integer", "description": "Current obby checkpoint index." },
+        "animState": {
+          "type": "string",
+          "enum": ["idle", "walk", "jump", "shoot"],
+          "description": "Current character animation state."
+        },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "roomId", "displayName", "headColor", "torsoColor", "legColor", "accessory", "posX", "posY", "posZ", "yaw", "score", "checkpoint", "animState", "updatedAt"]
+    },
+    "RoomMessage": {
+      "title": "RoomMessage",
+      "description": "Real-time chat message inside a multiplayer game room.",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string", "description": "Parent room ID." },
+        "senderId": { "type": "string", "description": "Sender UID." },
+        "senderName": { "type": "string", "description": "Sender display name." },
+        "senderColor": { "type": "integer", "description": "Sender badge color." },
+        "text": { "type": "string", "description": "Chat message body (1-200 chars)." },
+        "msgType": {
+          "type": "string",
+          "enum": ["chat", "system", "emote"],
+          "description": "Message kind."
+        },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on create." }
+      },
+      "required": ["roomId", "senderId", "senderName", "senderColor", "text", "msgType", "createdAt"]
+    },
+    "GlobalMessage": {
+      "title": "GlobalMessage",
+      "description": "Hub-wide multiplayer chat message.",
+      "type": "object",
+      "properties": {
+        "channel": { "type": "string", "description": "Channel identifier ('global')." },
+        "senderId": { "type": "string", "description": "Sender UID." },
+        "senderName": { "type": "string", "description": "Sender display name." },
+        "senderColor": { "type": "integer", "description": "Sender badge color." },
+        "text": { "type": "string", "description": "Chat message body (1-200 chars)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on create." }
+      },
+      "required": ["channel", "senderId", "senderName", "senderColor", "text", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-scoped player profile and 3D avatar customization."
+    },
+    "/worlds/{worldId}": {
+      "schema": { "$ref": "#/entities/VoxelWorld" },
+      "description": "User-created 3D voxel worlds (published or creator drafts)."
+    },
+    "/rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/MatchRoom" },
+      "description": "Active multiplayer matchmaking rooms and game sessions."
+    },
+    "/rooms/{roomId}/players/{playerId}": {
+      "schema": { "$ref": "#/entities/RoomPlayer" },
+      "description": "Live 3D player transforms and scores inside a match room."
+    },
+    "/rooms/{roomId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/RoomMessage" },
+      "description": "Live multiplayer room chat messages."
+    },
+    "/global_chat/{messageId}": {
+      "schema": { "$ref": "#/entities/GlobalMessage" },
+      "description": "Global hub chat feed for players across BloxForge."
+    }
+  }
+}
